@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "hypercard-tui"
+version = "0.1.0"
+description = "Spaced Repetition for the Command Line."
+authors = ["Jules"]
+readme = "README.md"
+packages = [{include = "hypercard"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+typer = {extras = ["rich"], version = "^0.12.3"}
+sqlalchemy = "^2.0.30"
+alembic = "^1.13.1"
+
+[tool.poetry.dev-dependencies]
+pytest = "^8.2.2"
+black = "^24.4.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+hypercard = "hypercard.cli:app"
